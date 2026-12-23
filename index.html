@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Password Generator</title>
+</head>
+<body>
+ <div class="card">
+ <h1>Password Generator</h1>
+ <p id="password">Your password will appear here</p>
+ <p>Length: <span id="lengthValue">12</span></p>
+ <input type="range" id="length" min="8" max="32" value="12">
+ <div class="options">
+  <label><input type="checkbox" id="upper" checked> Uppercase</label>
+  <label><input type="checkbox" id="lower" checked> Lowercase</label>
+  <label><input type="checkbox" id="numbers" checked> Numbers</label>
+  <label><input type="checkbox" id="symbols" checked> Symbols</label>
+</div>
+<p id="error" style="color: red;"></p>
+ <button id="generateBtn">Generate</button>
+ <button id="copyBtn">Copy</button>
+ </div>
+ <script>
+  const passwordBox = document.getElementById("password");
+  const button = document.getElementById("generateBtn");
+  const lengthInput = document.getElementById("length");
+const lengthValue = document.getElementById("lengthValue");
+
+  function generatePassword() {
+  let chars = "";
+  if (document.getElementById("upper").checked) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  if (document.getElementById("lower").checked) chars += "abcdefghijklmnopqrstuvwxyz";
+  if (document.getElementById("numbers").checked) chars += "0123456789";
+  if (document.getElementById("symbols").checked) chars += "!@#$%^&*";
+
+  const error = document.getElementById("error");
+
+  if (chars === "") {
+    error.textContent = "Select at least one option!";
+    return;
+  }
+  error.textContent = "";
+
+  let result = "";
+  for (let i = 0; i < Number(lengthInput.value); i++) {
+    const random = crypto.getRandomValues(new Uint32Array(1))[0];
+    result += chars[random % chars.length];
+  }
+  passwordBox.textContent = result;
+}
+
+  button.addEventListener("click", generatePassword);
+  const copyBtn = document.getElementById("copyBtn");
+
+copyBtn.addEventListener("click", function () {
+  const text = passwordBox.textContent;
+  if (text === "Your password will appear here") return;
+
+  navigator.clipboard.writeText(text);
+  copyBtn.textContent = "Copied!";
+  setTimeout(function () {
+    copyBtn.textContent = "Copy";
+  }, 1500);
+});
+lengthInput.addEventListener("input", function () {
+  lengthValue.textContent = lengthInput.value;
+});
+</script>
+ </body>
+ <style>
+  body {
+  background-color: #e9eee8;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+  margin: 0;
+}
+
+.card {
+  background-color: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+h1 {
+  color: #14211b;
+  margin-top: 0;
+}
+
+#password {
+  background-color: #14211b;
+  color: white;
+  font-family: "Courier New", monospace;
+  font-size: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  margin: 20px 0;
+  word-break: break-all;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #1f7a5c;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  text-align: left;
+  margin: 20px 0;
+}
+
+.options label {
+  background-color: #f1f5f2;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+input[type="checkbox"] {
+  accent-color: #1f7a5c;
+  margin-right: 6px;
+}
+
+button {
+  font-size: 16px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+}
+
+#generateBtn {
+  background-color: #1f7a5c;
+  color: white;
+}
+
+#generateBtn:hover {
+  background-color: #17644b;
+}
+
+#copyBtn {
+  background-color: #e0e7e2;
+  color: #14211b;
+}
+
+#copyBtn:hover {
+  background-color: #d0dad3;
+}
+</style>
+ </html>

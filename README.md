@@ -16,4 +16,4 @@ https://subha-sec006.github.io/Password--generator/
 
 ## What I Learned
 - DOM manipulation and event handling in JavaScript
-- Why crypto.getRandomValues() is safer than Math.random() for passwords
+- Why crypto.getRandomValues() is safer than Math.random() for passwords.
